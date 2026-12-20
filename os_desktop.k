@@ -1,7 +1,7 @@
 namespace os_desktop;
 
 import std;
-import .internal.core;
+import .internal.os_desktop_core;
 
 struct DesktopSnapshot {
     ok:           bool = false,
@@ -18,7 +18,7 @@ fn desktop_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn desktop_info(session_kind: i64, scale_pct: i64, require_gui: bool) -> DesktopSnapshot {
-    if !core::valid_session(session_kind) || scale_pct < 50 || scale_pct > 400 {
+    if !os_desktop_core::valid_session(session_kind) || scale_pct < 50 || scale_pct > 400 {
         return DesktopSnapshot { ok: false, rc: 1, .. };
     }
     if require_gui && session_kind == 0 {

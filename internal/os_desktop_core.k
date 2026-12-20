@@ -1,4 +1,4 @@
-namespace core;
+namespace os_desktop_core;
 
 import std;
 
