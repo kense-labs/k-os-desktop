@@ -10,5 +10,7 @@ fn main() {
     let hl_fail = os_desktop::desktop_info(0, 100, true);
     assert(!hl_fail.ok && hl_fail.rc == 2);
     assert(os_desktop::desktop_diagnostic(hl_fail.rc) == "GUI desktop environment unavailable in headless session");
+    let e1 = os_desktop::desktop_info(99, 100, false);
+    assert(!e1.ok && e1.rc == 1);
     print("E2E OK");
 }
