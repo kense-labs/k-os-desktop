@@ -1,0 +1,8 @@
+{
+  "scope": "桌面环境能力查询器，区分 Wayland/X11/Quartz/Win32 与无头会话，在无头环境明确拒绝图形会话请求。",
+  "domain": "会话类型 0..5、DPI 缩放与无头请求标志共 36 组桌面能力快照。",
+  "mutant": [
+    "    if require_gui && session_kind == 0 {",
+    "    if false {"
+  ]
+}
