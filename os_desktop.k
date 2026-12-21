@@ -11,13 +11,13 @@ struct DesktopSnapshot {
     scale_pct:    i64  = 100,
 }
 
-fn desktop_diagnostic(rc: i64) -> const u8[:] {
+inline fn desktop_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unknown desktop session or invalid scale"; }
     return "GUI desktop environment unavailable in headless session";
 }
 
-fn desktop_info(session_kind: i64, scale_pct: i64, require_gui: bool) -> DesktopSnapshot {
+inline fn desktop_info(session_kind: i64, scale_pct: i64, require_gui: bool) -> DesktopSnapshot {
     if !os_desktop_core::valid_session(session_kind) || scale_pct < 50 || scale_pct > 400 {
         return DesktopSnapshot { ok: false, rc: 1, .. };
     }
